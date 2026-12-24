@@ -11,13 +11,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=modern-ui-5" />
+  <link rel="stylesheet" href="styles.css?v=learning-tabs-20261224" />
   <link rel="stylesheet" href="secondary.css?v=pair-csv-motif-nav-20261122" />
   <link rel="stylesheet" href="tertiary.css?v=tertiary-coarse-21" />
   <link rel="stylesheet" href="guided-transitions.css?v=guided-6" />
   <link rel="stylesheet" href="chemistry-editor.css?v=edit-atom-label-20261123" />
   <link rel="stylesheet" href="learning-structure-edit.css?v=lesson-edit-1" />
-  <link rel="stylesheet" href="learning-tools.css?v=learning-tools-1" />
+  <link rel="stylesheet" href="learning-tools.css?v=learning-tools-2" />
   <link rel="stylesheet" href="secondary-selection-tools.css?v=viewer-copy-9">
   <link rel="stylesheet" href="readability.css?v=readability-1" />
 </head>
@@ -139,6 +139,21 @@
           <small id="rnaFactCounter">Curated RNA discoveries · changes daily</small>
         </div>
         <button type="button" id="rnaFactNext" aria-label="Show another researched RNA fact">Another discovery ↻</button>
+      </section>
+
+      <section class="home-fact-strip" id="rnaDidYouKnowStrip" aria-labelledby="rnaDidYouKnowLabel">
+        <span class="home-fact-label" id="rnaDidYouKnowLabel">Did you know?</span>
+        <div class="home-fact-content">
+          <span class="home-fact-category" id="rnaDidYouKnowCategory">RNA chemistry</span>
+          <h3 id="rnaDidYouKnowTitle">RNA has a 2′-hydroxyl group</h3>
+          <p id="rnaDidYouKnowText">Ribose has a hydroxyl group at its 2′ carbon, unlike deoxyribose in DNA.</p>
+          <details id="rnaDidYouKnowLearnMore" class="home-fact-learn"><summary>Learn more</summary>
+            <p id="rnaDidYouKnowDetails"></p>
+            <a id="rnaDidYouKnowSource" href="https://openstax.org/books/organic-chemistry/pages/28-1-nucleotides-and-nucleic-acids" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </details>
+          <small id="rnaDidYouKnowCounter">Curated RNA fundamentals · changes daily</small>
+        </div>
+        <button type="button" id="rnaDidYouKnowNext" aria-label="Show another RNA fact">Another fact ↻</button>
       </section>
 
       <section class="home-discovery" id="tutorials" aria-labelledby="homeDiscoveryTitle">
@@ -459,13 +474,13 @@
   <script src="amino-acid-stock.js?v=1"></script>
   <script src="chemistry-editor.js?v=edit-atom-label-20261123"></script>
   <script src="journey.js?v=guided-lesson-events-3"></script>
-  <script src="primary-animation.js?v=primary-5"></script>
+  <script src="primary-animation.js?v=primary-6"></script>
   <script src="learning-structure-edit.js?v=lesson-edit-composite-3"></script>
   <script src="guided-transitions.js?v=guided-8"></script>
   <script src="secondary.js?v=pair-csv-motif-nav-20261122b"></script>
   <script src="tertiary.js?v=native-cartoon-modified-rna-31"></script>
   <script src="project-session.js?v=project-1"></script>
-  <script src="learning-tools.js?v=nov-2026-spotlight"></script>
+  <script src="learning-tools.js?v=dec-2026-spotlight"></script>
   <script src="app.js?v=lesson-edit-initialize-7"></script>
   <script src="secondary-selection-tools.js?v=viewer-copy-transparent-11"></script>
   <script src="workspace-organizer.js?v=3"></script>
@@ -474,3 +489,4 @@
   <script src="ui-fixes.js?v=ui-fixes-7"></script>
 </body>
 </html>
+

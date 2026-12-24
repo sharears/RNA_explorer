@@ -108,8 +108,38 @@ const RNAExplorerLearningTools=(()=>{
   // Editorial collection; sources are verified primary publications or official Nobel history.
   // Add reviewed entries here periodically (target: about 5–10 newly vetted items per month).
   // No unreviewed network content is auto-published.
-  // November 2026 papers; these take priority in the daily Spotlight.
-  // Each item links to its original peer-reviewed publication.
+  // December 2026 research gets the daily slot; older research remains browsable.
+  const decemberFacts=[
+    {category:"RNA modifications",year:"Dec 22, 2026",title:"Distinguishing overlapping signals from RNA modifications",
+      fact:"A new computational method, SWARM, helps separate the nanopore current signatures of different RNA modifications.",
+      detail:"The peer-reviewed early-access study uses training data designed to account for signal interference among modifications. It reports detection of m6A, pseudouridine and m5C at individual RNA sites and on single molecules.",
+      source:"Nature Communications (2026, early access)",url:"https://doi.org/10.1038/s41467-026-80864-3"},
+    {category:"RNA transcription",year:"Dec 21, 2026",title:"How RNA polymerase III restarts after stalling",
+      fact:"Cryo-EM structures capture stages of RNA polymerase III moving backward, cleaving RNA and restarting transcription.",
+      detail:"The authors combined structural snapshots with transcription experiments to investigate how the C11 subunit helps the enzyme recover from arrest.",
+      source:"Huecas et al., Nature Communications (2026)",url:"https://doi.org/10.1038/s41467-026-80479-8"},
+    {category:"RNA modifications",year:"Dec 21, 2026",title:"Mapping 2′-O-methylation in human neuron models",
+      fact:"Researchers mapped thousands of candidate methylated ribose positions in several classes of neuronal RNA.",
+      detail:"The peer-reviewed early-access study compared induced cortical neuron lines and identified possible targets of orphan small nucleolar RNAs, including SNORD116. These candidate assignments are not all confirmed enzyme–target relationships.",
+      source:"Nature Communications (2026, early access)",url:"https://doi.org/10.1038/s41467-026-80735-x"},
+    {category:"RNA nanotechnology",year:"Dec 16, 2026",title:"Designing RNA origami that resists degradation",
+      fact:"Strategic fluorination can make engineered RNA nanostructures more resistant to degradation in serum.",
+      detail:"The study examined how ribose modifications affect contacts between neighboring helices and reported a nanodevice that persisted for up to 52 hours in 25% human serum in laboratory experiments.",
+      source:"Nature Nanotechnology (2026)",url:"https://doi.org/10.1038/s41565-026-02359-y"},
+    {category:"RNA structure",year:"Dec 14, 2026",title:"Which proteins recognize RNA G-quadruplexes?",
+      fact:"A large experimental screen identified 92 high-confidence human proteins that bind RNA G-quadruplexes.",
+      detail:"The researchers examined 267 RNA-binding proteins with a high-throughput selection method, then developed a model for prioritizing further candidates. Their experiments also identified differences in preferences for G-quadruplex variants.",
+      source:"Zhou et al., Nature Communications (2026)",url:"https://doi.org/10.1038/s41467-026-79838-2"},
+    {category:"Computational RNA",year:"Dec 14, 2026",title:"A foundation model for RNA design",
+      fact:"RNAGenesis combines RNA sequence representation, tertiary-structure prediction and functional sequence design.",
+      detail:"The peer-reviewed early-access study reports performance on RNA benchmarks using a generative model trained on diverse noncoding RNAs. Computational performance does not establish clinical efficacy.",
+      source:"Nature Communications (2026, early access)",url:"https://doi.org/10.1038/s41467-026-80093-8"},
+    {category:"RNA catalysis",year:"Dec 10, 2026",title:"Inside a self-cleaving human RNA",
+      fact:"X-ray crystallography revealed the structure of the hovlinc ribozyme, a self-cleaving motif found in a long noncoding RNA.",
+      detail:"The researchers determined a 3.1 Å structure of a catalytically inactive G38A variant using an RNA-binding antibody to aid crystallography. The structure helps investigate the organization of its catalytic site.",
+      source:"Disare et al., Nature Communications (2026)",url:"https://doi.org/10.1038/s41467-026-80050-5"}
+  ];
+  // November 2026 research is retained in the Spotlight archive.
   const novemberFacts=[
     {category:"Small RNA biology",year:"Nov 12, 2026",title:"Where AGO1 loads small RNAs matters",
       fact:"In plants, the location of ARGONAUTE1 helps determine which small RNAs it loads and how efficiently gene silencing works.",
@@ -140,7 +170,28 @@ const RNAExplorerLearningTools=(()=>{
       detail:"Follow-up experiments implicated proteins in circular RNA formation, nuclear export, degradation, and translation. The work also identified candidate ways to improve engineered circular RNA expression.",
       source:"Yu et al., Nature Structural & Molecular Biology (2026)",url:"https://doi.org/10.1038/s41594-026-01911-7"}
   ];
-  const facts=[...novemberFacts,
+  const classicFacts=[
+    {category:"RNA chemistry",year:"",title:"RNA has a 2′-hydroxyl group",
+      fact:"Ribose has a hydroxyl group at its 2′ carbon; deoxyribose in DNA has a hydrogen there instead.",
+      detail:"This small chemical difference affects the conformations RNA can adopt and enables RNA backbone cleavage via its neighboring phosphate.",
+      source:"OpenStax Organic Chemistry, Nucleotides and Nucleic Acids",url:"https://openstax.org/books/organic-chemistry/pages/28-1-nucleotides-and-nucleic-acids"},
+    {category:"RNA fundamentals",year:"",title:"RNA sequences have direction",
+      fact:"By convention, an RNA sequence is written from its 5′ end to its 3′ end.",
+      detail:"The two ends are named for carbon positions on ribose. Phosphodiester bonds connect the 3′ oxygen of one ribose to the 5′ position of the next through phosphate.",
+      source:"OpenStax Organic Chemistry, Nucleotides and Nucleic Acids",url:"https://openstax.org/books/organic-chemistry/pages/28-1-nucleotides-and-nucleic-acids"},
+    {category:"RNA structure",year:"",title:"One turn of an A-form RNA helix",
+      fact:"A typical A-form RNA double helix contains about 11 base pairs per full turn.",
+      detail:"This is an idealized average, not a fixed number for every RNA. Sequence, local conformation and interactions can change the twist between neighboring pairs.",
+      source:"The structural diversity of artificial genetic polymers",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4756832/"},
+    {category:"RNA chemistry",year:"",title:"Adenosine can become inosine",
+      fact:"Adenosine can be converted into inosine by deamination, yet inosine often pairs with cytidine like guanosine.",
+      detail:"A-to-I editing changes the amino group at C6 of adenine to an oxo group, producing hypoxanthine, the base in inosine. Many cellular processes interpret edited inosine as guanosine.",
+      source:"Wulff & Nishikura, RNA Biology (2010)",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC2976053/"},
+
+    {category:"History",year:"1953",title:"The origins of Watson–Crick pairing",
+      fact:"In 1953, Watson and Crick proposed complementary A–T and G–C pairs for DNA; in RNA, uracil usually replaces thymine in the corresponding canonical pair.",
+      detail:"The DNA double-helix model drew on chemical evidence and X-ray diffraction research, including contributions from Rosalind Franklin and Raymond Gosling. RNA has additional pairing geometries beyond the canonical pairs.",
+      source:"Watson & Crick, Nature (1953)",url:"https://doi.org/10.1038/171737a0"},
     {category:"History",year:"1956",title:"Rosalind Franklin and a virus made of RNA",
       fact:"Rosalind Franklin helped locate RNA inside the tobacco mosaic virus particle.",
       detail:"Her X-ray diffraction research examined how RNA is arranged within this rod-shaped virus, broadening structural studies beyond DNA.",
@@ -165,6 +216,8 @@ const RNAExplorerLearningTools=(()=>{
       fact:"A single RNA sequence can form loops, helices, and tertiary contacts that help determine its function.",
       detail:"RNA folding depends on base pairing, stacking, ionic conditions, and interactions between parts of the same or different strands. These features produce diverse structures.",
       source:"PDB 1EHZ, RCSB Protein Data Bank",url:"https://www.rcsb.org/structure/1EHZ"},
+  ];
+  const facts=[...decemberFacts,...novemberFacts,
     {category:"Recent research",year:"2024",title:"Machine learning predicts RNA 3D structures",
       fact:"A 2024 study introduced RhoFold+, a language-model-based approach for predicting RNA three-dimensional structure.",
       detail:"RhoFold+ was evaluated on RNA-Puzzles, CASP15, and additional RNA targets. It is a computational prediction method, not a replacement for experimental validation.",
@@ -179,7 +232,7 @@ const RNAExplorerLearningTools=(()=>{
   let tutorialKey="drawing",tutorialStep=0,levelKey="starter",cardIndex=0,flipped=false;
   const scores=Object.fromEntries(levelKeys.map(key=>[key,{known:0,review:0}]));
   const dayIndex=()=>Math.floor(Date.now()/86400000);
-  let factDay=dayIndex(),factIndex=factDay%novemberFacts.length,factTimer=null;
+  let factDay=dayIndex(),factIndex=factDay%decemberFacts.length,classicIndex=factDay%classicFacts.length,factTimer=null;
   const $=id=>document.getElementById(id);
 
   function renderTutorial(){
@@ -209,19 +262,26 @@ const RNAExplorerLearningTools=(()=>{
   }
   function moveCard(delta){const cards=decks[levelKey].cards;cardIndex=(cardIndex+delta+cards.length)%cards.length;flipped=false;renderCard();}
 
+  function renderEntry(prefix,fact,index,total,collectionLabel){
+    if(!fact)return;
+    if($(prefix+"Text"))$(prefix+"Text").textContent=fact.fact;
+    if($(prefix+"Category"))$(prefix+"Category").textContent=fact.category+(fact.year?" · "+fact.year:"");
+    if($(prefix+"Title"))$(prefix+"Title").textContent=fact.title;
+    if($(prefix+"Details"))$(prefix+"Details").textContent=fact.detail;
+    const link=$(prefix+"Source");if(link){link.href=fact.url;link.textContent=(prefix==="rnaFact"?"Original source: ":"Source: ")+fact.source+" ↗";}
+    const more=$(prefix+"LearnMore");if(more)more.open=false;
+    if($(prefix+"Counter"))$(prefix+"Counter").textContent=(index+1)+" / "+total+" · "+collectionLabel;
+  }
   function renderFact(){
-    const fact=facts[factIndex];if(!fact)return;
-    if($("rnaFactText"))$("rnaFactText").textContent=fact.fact;
-    if($("rnaFactCategory"))$("rnaFactCategory").textContent=fact.category+(fact.year?" · "+fact.year:"");
-    if($("rnaFactTitle"))$("rnaFactTitle").textContent=fact.title;
-    if($("rnaFactDetails"))$("rnaFactDetails").textContent=fact.detail;
-    const link=$("rnaFactSource");if(link){link.href=fact.url;link.textContent="Original source: "+fact.source+" ↗";}
-    const more=$("rnaFactLearnMore");if(more)more.open=false;
-    if($("rnaFactCounter"))$("rnaFactCounter").textContent=(factIndex+1)+" / "+facts.length+" · Curated Nov 2026";
+    renderEntry("rnaFact",facts[factIndex],factIndex,facts.length,factIndex<decemberFacts.length?"December 2026 research":"Research archive");
+  }
+  function renderClassic(){
+    renderEntry("rnaDidYouKnow",classicFacts[classicIndex],classicIndex,classicFacts.length,"RNA fundamentals & history");
   }
   function nextFact(){factIndex=(factIndex+1)%facts.length;renderFact();}
-  // Rotate the featured entry once per UTC day. Reader-initiated Next is immediate.
-  function startFacts(){if(factTimer)return;factTimer=setInterval(()=>{const now=dayIndex();if(now!==factDay){factDay=now;factIndex=factDay%novemberFacts.length;renderFact();}},3600000);}
+  function nextClassic(){classicIndex=(classicIndex+1)%classicFacts.length;renderClassic();}
+  // Daily selections rotate independently; reader-initiated Next is immediate.
+  function startFacts(){if(factTimer)return;factTimer=setInterval(()=>{const now=dayIndex();if(now!==factDay){factDay=now;factIndex=factDay%decemberFacts.length;classicIndex=factDay%classicFacts.length;renderFact();renderClassic();}},3600000);}
   function stopFacts(){if(factTimer){clearInterval(factTimer);factTimer=null;}}
 
   function setup(){
@@ -234,8 +294,10 @@ const RNAExplorerLearningTools=(()=>{
     $("flashcardPrevious")?.addEventListener("click",()=>moveCard(-1));$("flashcardNext")?.addEventListener("click",()=>moveCard(1));
     $("flashcardKnow")?.addEventListener("click",()=>{scores[levelKey].known++;moveCard(1);});$("flashcardReview")?.addEventListener("click",()=>{scores[levelKey].review++;moveCard(1);});
     $("rnaFactNext")?.addEventListener("click",nextFact);
-    renderCard();renderFact();startFacts();
+    $("rnaDidYouKnowNext")?.addEventListener("click",nextClassic);
+    renderCard();renderFact();renderClassic();startFacts();
   }
   return {setup,openTutorial,setLevel,getDeckCounts(){return Object.fromEntries(levelKeys.map(k=>[k,decks[k].cards.length]));}};
 })();
 RNAExplorerLearningTools.setup();
+

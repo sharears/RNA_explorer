@@ -260,12 +260,12 @@ dialog a { color: var(--mint); }
 .arriving-residue { animation:residue-arrives .75s ease both; }
 .new-growth-link { animation:bond-appear 1.1s ease both; }
 .chain-to-letters { max-height:0; opacity:0; }
-#sequenceReveal { width:100%; padding:20px 10px; }
+#sequenceReveal { width:100%; padding:40px 10px; }
 #sequenceReveal[hidden] { display:none; }
 #primarySequence .unbuilt { visibility:hidden; pointer-events:none; }
 #primarySequence .nt { position:relative; }
-.sequence-start::before { content:'5′'; position:absolute; top:-24px; left:0; color:var(--mint); }
-.sequence-end::after { content:'3′'; position:absolute; bottom:-24px; right:0; color:var(--mint); }
+.sequence-start::before { content:'5′'; position:absolute; bottom:calc(100% + 10px); left:0; color:var(--mint); font-size:1rem; line-height:1; pointer-events:none; }
+.sequence-end::after { content:'3′'; position:absolute; top:calc(100% + 10px); right:0; color:var(--mint); font-size:1rem; line-height:1; pointer-events:none; }
 #scene-primary .fact-panel { margin-top:28px; }
 @keyframes residue-arrives { from { opacity:0; transform:translate(45px,-18px); } to { opacity:1; transform:translate(0,0); } }
 @media(prefers-reduced-motion:reduce) { .arriving-residue,.new-growth-link { animation:none !important; } .chain-growth { transition:none; } }
@@ -1162,3 +1162,16 @@ body{
     mask-image:radial-gradient(ellipse 94% 91% at 50% 50%,#000 63%,rgba(0,0,0,.96) 77%,transparent 100%);
   }
 }
+
+
+/* Larger guided-learning tabs with room to wrap on narrow screens. */
+.scale-step { min-width:0; gap:8px; padding:16px 12px; }
+.scale-step b { display:block; min-width:0; font-size:1.35rem; line-height:1.2; overflow-wrap:anywhere; }
+body[data-page-mode="journey"] .scale-step.completed::after { flex-shrink:0; }
+@media(max-width:1200px) { .scale-nav { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:560px) { .scale-nav { grid-template-columns:repeat(2,minmax(0,1fr)); } .scale-step { padding:12px 8px; } }
+.growth-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.growth-actions button:disabled { opacity:.55; cursor:default; transform:none; }
+#chainGrowth[hidden] { display:none!important; }
+.growth-actions { margin-top:25px; }
+.growth-actions .replay-connection { margin-top:0; }

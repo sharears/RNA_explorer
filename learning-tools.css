@@ -11,3 +11,7 @@ body:not([data-page-mode="home"]) .home-discovery,body:not([data-page-mode="home
 .workspace-control-map{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid rgba(154,178,194,.12)}.workspace-control-map button{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:var(--muted);padding:7px 10px;cursor:pointer;font-size:.82rem;font-weight:700}.workspace-control-map button:hover{border-color:var(--mint);color:var(--mint)}
 .chem-editor-toolbar{align-items:flex-start}.chem-tool-group{min-width:150px;border:1px solid rgba(154,178,194,.16);border-radius:9px;background:rgba(255,255,255,.02)}.chem-tool-group>summary{cursor:pointer;padding:9px 11px;color:var(--cream);font-size:.84rem;font-weight:800}.chem-tool-group-body{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 9px}.chem-tool-group-body label{margin:0}.chem-tool-group-body button{margin:0}
 @media(max-width:1050px){.home-tutorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.home-tutorial-grid{grid-template-columns:1fr}.flashcard-progress{flex-direction:column;gap:4px}.tutorial-actions{flex-wrap:wrap;justify-content:stretch}.tutorial-actions>*{flex:1;text-align:center}}
+
+
+#rnaDidYouKnowStrip{margin-top:-20px;}
+@media(max-width:720px){#rnaDidYouKnowStrip{margin-top:-20px;}}

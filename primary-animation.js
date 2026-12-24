@@ -39,7 +39,7 @@ function growthDiagram(count) {
       ${line(x+22,165,x+22,193)}${label(x+22,202,'OH')}
       ${line(x-35,120,x-55,120)}${label(x-55,120,'5′')}${line(x-55,120,x-55,177)}${label(x-55,184,'O')}
       ${line(x-22,165,x-22,247)}${label(x-22,253,last?'OH':'O')}
-      ${last?label(x-22,292,'3′ end','end-label'):''}
+      ${last?label(x-22,307,'3′ end','end-label'):''}
       <title>Nucleotide ${i+1}: base + ribose + attached 5′ phosphate</title>
     </g>`);
     if(i>0) {
@@ -50,10 +50,10 @@ function growthDiagram(count) {
       </g>`);
     }
   }
-  return `<svg viewBox="0 0 1030 345" class="growth-svg" role="img" aria-label="${visible} complete nucleotides connected from 5′ to 3′. Each nucleotide already carries its phosphate before the inter-nucleotide linkage forms.">
-    ${fragments.join('')}${label(32,292,'5′ end','end-label')}
-    <path class="growth-direction" d="M 160 323 L 900 323 L 885 316 M 900 323 L 885 330"/>
-    ${label(530,312,'Link nucleotides: 5′ → 3′','direction-label')}</svg>`;
+  return `<svg viewBox="0 0 1030 375" class="growth-svg" role="img" aria-label="${visible} complete nucleotides connected from 5′ to 3′. Each nucleotide already carries its phosphate before the inter-nucleotide linkage forms.">
+    ${fragments.join('')}${label(45,84,'5′ end','end-label')}
+    <path class="growth-direction" d="M 160 353 L 900 353 L 885 346 M 900 353 L 885 360"/>
+    ${label(530,338,'Link nucleotides: 5′ → 3′','direction-label')}</svg>`;
 }
 
 function renderPrimaryGrowth() {
@@ -70,6 +70,17 @@ function renderPrimaryGrowth() {
   });
   document.getElementById('growthCount').textContent=`${primaryGrowth.count} / ${RNA_SEQUENCE.length} nucleotides`;
   document.getElementById('growthReplay').textContent=primaryGrowth.running?'Restart animation':'Replay animation';
+  document.getElementById('growthSkip').disabled=primaryGrowth.done;
+}
+
+function skipPrimaryAnimation() {
+  cancelPrimaryAnimation();
+  primaryGrowth.count=RNA_SEQUENCE.length;
+  primaryGrowth.done=true;
+  // Bypass the transition too, not just the growth timer.
+  document.getElementById('chainGrowth').hidden=true;
+  renderPrimaryGrowth();
+  document.getElementById('growthStatus').textContent='The chain is complete. These letters describe its primary structure. Select a nucleotide to follow it into the next views.';
 }
 
 function playPrimaryAnimation() {
@@ -77,6 +88,7 @@ function playPrimaryAnimation() {
   primaryGrowth.done=false;
   primaryGrowth.running=true;
   primaryGrowth.count=1;
+  document.getElementById('chainGrowth').hidden=false;
   document.getElementById('growthStatus').textContent='Each incoming unit is already a nucleotide with base, ribose, and phosphate. The growing RNA connects its 3′ oxygen to the phosphate of the next nucleotide.';
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     primaryGrowth.count=RNA_SEQUENCE.length;
@@ -130,6 +142,11 @@ function setupPrimaryAnimation() {
   stage.appendChild(note);
   const replay=document.createElement('button');replay.id='growthReplay';replay.className='primary-action replay-connection';replay.type='button';replay.textContent='Replay animation';
   const copy=document.querySelector('#scene-primary .scene-copy');
-  copy.querySelector('.fact-panel').before(replay);
+  const actions=document.createElement('div');actions.className='growth-actions';
+  const skip=document.createElement('button');skip.id='growthSkip';skip.className='secondary-action';skip.type='button';skip.textContent='Skip animation';
+  actions.append(replay,skip);
+  copy.querySelector('.fact-panel').before(actions);
+  skip.addEventListener('click',skipPrimaryAnimation);
   replay.addEventListener('click',playPrimaryAnimation);
 }
+

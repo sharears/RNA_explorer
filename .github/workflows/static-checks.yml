@@ -28,6 +28,9 @@ jobs:
           nohup python3 -m http.server 4173 --directory dist > /tmp/rna-explorer-http.log 2>&1 &
           echo $! > /tmp/rna-explorer-http.pid
           sleep 2
+      - run: node tests/december-learning-updates.cjs
+      - name: Browser smoke · December learning updates
+        run: node tests/december-learning-updates-browser.mjs
       - name: Browser smoke · homepage
         run: node tests/homepage-browser.mjs
       - name: Browser smoke · secondary workspace
