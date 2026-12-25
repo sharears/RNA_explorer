@@ -143,7 +143,7 @@ function setupPrimaryAnimation() {
   const replay=document.createElement('button');replay.id='growthReplay';replay.className='primary-action replay-connection';replay.type='button';replay.textContent='Replay animation';
   const copy=document.querySelector('#scene-primary .scene-copy');
   const actions=document.createElement('div');actions.className='growth-actions';
-  const skip=document.createElement('button');skip.id='growthSkip';skip.className='secondary-action';skip.type='button';skip.textContent='Skip animation';
+  const skip=document.createElement('button');skip.id='growthSkip';skip.className='primary-action';skip.type='button';skip.textContent='Skip animation';
   actions.append(replay,skip);
   copy.querySelector('.fact-panel').before(actions);
   skip.addEventListener('click',skipPrimaryAnimation);

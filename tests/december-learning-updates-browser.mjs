@@ -28,6 +28,20 @@ try{
   assert.equal(await page.locator("#rnaDidYouKnowStrip").isVisible(),false);
   assert.equal(await page.locator("#rnaFactStrip").isVisible(),false);
   assert.equal(await page.locator("#growthSkip").isEnabled(),true);
+  const numbers=await page.locator(".scale-step > span").allTextContents();
+  assert.deepEqual(numbers,["1","2","3","4","5","6"]);
+  for(const width of [1440,1024,768,375,320]){
+    await page.setViewportSize({width,height:900});
+    const appearance=await page.evaluate(()=>{
+      const a=document.querySelector("#growthReplay"),b=document.querySelector("#growthSkip");
+      const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      const sa=getComputedStyle(a),sb=getComputedStyle(b);
+      const numbers=[...document.querySelectorAll(".scale-step > span")];
+      return {aligned:Math.abs(ra.top-rb.top)<1&&Math.abs(ra.height-rb.height)<1&&rb.left>=ra.right,colors:sa.backgroundColor===sb.backgroundColor&&sa.color===sb.color&&sa.borderColor===sb.borderColor,numberSizes:numbers.every(n=>parseFloat(getComputedStyle(n).fontSize)>=21.5)};
+    });
+    assert.ok(appearance.aligned&&appearance.colors&&appearance.numberSizes,JSON.stringify({width,appearance}));
+  }
+  await page.setViewportSize({width:1440,height:1000});
   await page.locator("#growthSkip").click();
   assert.equal(await getText("growthCount"),"76 / 76 nucleotides");
   assert.equal(await page.locator("#primarySequence .nt:enabled").count(),76);
